@@ -115,6 +115,17 @@ docker compose ps
 
 Once services are ready, repeat the API and dashboard checks. Stop the lab with `docker compose down`. Keep the external volume for subsequent runs.
 
+
+| Test Scenario | Evidence |
+|---|---|
+| Docker Compose running services | [View Screenshot](screenshots/compose-running-services.png) |
+| Database connectivity | [View Screenshot](screenshots/database-connectivity.png) |
+| Application service logs | [View Screenshot](screenshots/application-service-logs.png) |
+| Database record count | [View Screenshot](screenshots/after-compose-records.png) |
+| Production application | [View Screenshot](screenshots/prod-application.png) |
+| Production API | [View Screenshot](screenshots/prod-api-response.png) |
+
+
 ## Troubleshooting
 
 | Observed error | Resolution used |
