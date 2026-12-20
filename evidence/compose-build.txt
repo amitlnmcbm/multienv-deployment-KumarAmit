@@ -1,0 +1,81 @@
+docker compose up -d --build
+[+] Building 19.6s (36/36) FINISHED
+ => [internal] load local bake definitions                                                                                      0.0s
+ => => reading from stdin 1.73kB                                                                                                0.0s
+ => [backend-dev internal] load build definition from Dockerfile                                                                0.2s
+ => => transferring dockerfile: 329B                                                                                            0.1s
+ => [backend-prod internal] load build definition from Dockerfile                                                               0.2s
+ => => transferring dockerfile: 329B                                                                                            0.1s
+ => [frontend internal] load build definition from Dockerfile                                                                   0.2s
+ => => transferring dockerfile: 357B                                                                                            0.1s
+ => [frontend internal] load metadata for docker.io/library/node:22-alpine                                                      1.8s
+ => [frontend internal] load metadata for docker.io/library/nginx:alpine                                                        0.2s
+ => [backend-prod internal] load metadata for docker.io/library/python:3.11-slim                                                1.8s
+ => [backend-dev internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 159B                                                                                               0.0s
+ => [backend-prod internal] load .dockerignore                                                                                  0.1s
+ => => transferring context: 159B                                                                                               0.0s
+ => [frontend internal] load .dockerignore                                                                                      0.0s
+ => => transferring context: 121B                                                                                               0.0s
+ => [backend-dev 1/5] FROM docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf0  0.1s
+ => => resolve docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf       0.1s
+ => [backend-dev internal] load build context                                                                                   0.1s
+ => => transferring context: 298B                                                                                               0.0s
+ => [backend-prod internal] load build context                                                                                  0.0s
+ => => transferring context: 194B                                                                                               0.0s
+ => [frontend builder 1/6] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0  0.1s
+ => => resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400         0.1s
+ => [frontend internal] load build context                                                                                      0.0s
+ => => transferring context: 2.42kB                                                                                             0.0s
+ => [frontend stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:a3554c0d0b48177b1413c26e01f695334428020d9df01243fbae3e11  0.2s
+ => => resolve docker.io/library/nginx:alpine@sha256:a3554c0d0b48177b1413c26e01f695334428020d9df01243fbae3e11cfd17417           0.1s
+ => CACHED [backend-prod 2/5] WORKDIR /app                                                                                      0.0s
+ => CACHED [backend-prod 3/5] COPY requirements.txt .                                                                           0.0s
+ => CACHED [backend-prod 4/5] RUN pip install --no-cache-dir -r requirements.txt                                                0.0s
+ => CACHED [backend-prod 5/5] COPY . .                                                                                          0.0s
+ => [backend-dev 3/5] COPY requirements.txt .                                                                                   0.2s
+ => [backend-prod] exporting to image                                                                                           0.9s
+ => => exporting layers                                                                                                         0.0s
+ => => exporting manifest sha256:628ef46a94a4d156379c5844ec907e99fdc6429f157d31c88d9ec38b118c6927                               0.1s
+ => => exporting config sha256:9cfae67a8cbf3bc1327bde47ea86b3cb295935c77e4b0b4cdbb20cbf5e8ffd72                                 0.1s
+ => => exporting attestation manifest sha256:adf39b9cd51d27f920be25d4e0d0039a7434446fda03837eb13d52fa5e2b850d                   0.1s
+ => => exporting manifest list sha256:0bdaf6d95563acc8ecc5d0127fc5e1d82bce1146378624d2c5238f3e63b004e5                          0.1s
+ => => naming to docker.io/library/multienv-backend-prod:1.0                                                                    0.1s
+ => => unpacking to docker.io/library/multienv-backend-prod:1.0                                                                 0.1s
+ => [backend-dev 4/5] RUN pip install --no-cache-dir -r requirements.txt                                                       12.9s
+ => CACHED [frontend builder 2/6] WORKDIR /app                                                                                  0.0s
+ => CACHED [frontend builder 3/6] COPY package*.json ./                                                                         0.0s
+ => CACHED [frontend builder 4/6] RUN npm install                                                                               0.0s
+ => CACHED [frontend builder 5/6] COPY . .                                                                                      0.0s
+ => CACHED [frontend builder 6/6] RUN npm run build                                                                             0.0s
+ => CACHED [frontend stage-1 2/3] COPY --from=builder /app/build /usr/share/nginx/html                                          0.0s
+ => CACHED [frontend stage-1 3/3] COPY nginx.conf /etc/nginx/conf.d/default.conf                                                0.0s
+ => [frontend] exporting to image                                                                                               1.1s
+ => => exporting layers                                                                                                         0.0s
+ => => exporting manifest sha256:5db2d146e889da85d4ba522202ce61f3555a07d31b340fffe2754eaa665c4015                               0.1s
+ => => exporting config sha256:cd9cc07c75d167b68f5f0b62308107a1672816595531c6ab59824e17e9852faf                                 0.1s
+ => => exporting attestation manifest sha256:861125b9fb28d694772c16d0d808c4607505fbfc670107bf490dca5278f43c02                   0.1s
+ => => exporting manifest list sha256:4568813a0dbae0420dc3e65a3cefa7282883f9f752d90dc1a934a28fcec00f7e                          0.1s
+ => => naming to docker.io/library/multienv-frontend:1.0                                                                        0.0s
+ => => unpacking to docker.io/library/multienv-frontend:1.0                                                                     0.1s
+ => [backend-prod] resolving provenance for metadata file                                                                       0.1s
+ => [frontend] resolving provenance for metadata file                                                                           0.0s
+ => [backend-dev 5/5] COPY . .                                                                                                  0.1s
+ => [backend-dev] exporting to image                                                                                            2.0s
+ => => exporting layers                                                                                                         1.1s
+ => => exporting manifest sha256:5e705093b8a0e008eeab876f470277620ab5ae31081267cdd6980a55550940ae                               0.0s
+ => => exporting config sha256:3982c77b2253a28e5c119885d9184047fb65620e0b05b3c2c0ddbb5141266b35                                 0.0s
+ => => exporting attestation manifest sha256:f89047f82823b46c087b5dbe243e57e09167f615c6e2758ccefefa86a48561cd                   0.0s
+ => => exporting manifest list sha256:cbe0b6a2d27e7ea950e5d615a54ef8bf973b511668dc2f57aaadd36dd43187ed                          0.0s
+ => => naming to docker.io/library/multienv-backend-dev:1.0                                                                     0.0s
+ => => unpacking to docker.io/library/multienv-backend-dev:1.0                                                                  0.6s
+ => [backend-dev] resolving provenance for metadata file                                                                        0.0s
+[+] up 8/8
+ ✔ Image multienv-frontend:1.0                            Built                                                                 20.2s
+ ✔ Image multienv-backend-dev:1.0                         Built                                                                 20.3s
+ ✔ Image multienv-backend-prod:1.0                        Built                                                                 20.4s
+ ✔ Network multienv-deployment-kumaramit_multienv-network Created                                                                0.1s
+ ✔ Container multienv-deployment-kumaramit-mongodb-1      Healthy                                                                9.4s
+ ✔ Container multienv-deployment-kumaramit-backend-dev-1  Started                                                                9.5s
+ ✔ Container multienv-deployment-kumaramit-backend-prod-1 Started                                                               10.0s
+ ✔ Container multienv-deployment-kumaramit-frontend-1     Started                                                               10.1s

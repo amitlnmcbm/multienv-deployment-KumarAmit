@@ -1,0 +1,13 @@
+Name: Kumar Amit
+Repo URL: https://github.com/amitlnmcbm/multienv-deployment-KumarAmit
+Status: Working
+URLs:
+- Development: http://localhost:3000/dev
+- Production: http://localhost:3000/prod
+- Frontend: http://localhost:3000
+- Backend dev: http://localhost:3001
+- Backend prod: http://localhost:3002
+- API -
+Dev - http://localhost:3001/api/tickets
+Prod - http://localhost:3002/api/tickets
+Date of Submission: 20-12-2026
