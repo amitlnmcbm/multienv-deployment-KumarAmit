@@ -1,0 +1,96 @@
+services:
+
+  # MongoDB Database Service
+  mongodb:
+    image: mongo:7.0
+    restart: unless-stopped
+
+    volumes:
+      - mongo-data:/data/db
+
+    networks:
+      - multienv-network
+
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  # Development Backend Service
+  backend-dev:
+    build:
+      context: ./backend/dev
+      dockerfile: Dockerfile
+
+    image: multienv-backend-dev:1.0
+
+    ports:
+      - "127.0.0.1:3001:3001"
+
+    env_file:
+      - ./backend/dev/.env
+
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+    networks:
+      - multienv-network
+
+    restart: unless-stopped
+
+  # Production Backend Service
+  backend-prod:
+    build:
+      context: ./backend/prod
+      dockerfile: Dockerfile
+
+    image: multienv-backend-prod:1.0
+
+    ports:
+      - "127.0.0.1:3002:3002"
+
+    env_file:
+      - ./backend/prod/.env
+
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+    networks:
+      - multienv-network
+
+    restart: unless-stopped
+
+  # React Frontend Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    image: multienv-frontend:1.0
+
+    ports:
+      - "127.0.0.1:3000:80"
+
+    depends_on:
+      - backend-dev
+      - backend-prod
+
+    networks:
+      - multienv-network
+
+    restart: unless-stopped
+
+# Application Network
+networks:
+  multienv-network:
+    driver: bridge
+
+# Existing Persistent MongoDB Volume
+volumes:
+  mongo-data:
+    external: true
+    name: multienv-mongo-data
