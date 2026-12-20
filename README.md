@@ -17,7 +17,7 @@ Install Git for Windows and Docker Desktop with Linux containers and Compose. St
 - Infrastructure prerequisites — Git, Docker Desktop, Docker Compose, PowerShell and required ports.
 - Backend dependencies — Flask, PyMongo, Flask-PyMongo, Flask-CORS and python-dotenv.
 - Frontend dependencies — React, React DOM, React Router DOM, Axios, React Scripts, Node.js and Nginx.
-Also mention that Python, Node.js and MongoDB are provided through Docker images, so separate local installations are unnecessary.
+Also Python, Node.js and MongoDB are provided through Docker images, so separate local installations are unnecessary.
 
 Run these commands for a **fresh clone**. Existing installations can keep their local environment files.
 
