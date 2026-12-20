@@ -12,6 +12,13 @@ One React dashboard displays tickets from two Flask services. Each service store
 
 Install Git for Windows and Docker Desktop with Linux containers and Compose. Start Docker Desktop and open PowerShell. The local assessment used Docker 29.10.2 and Compose v5.8.1. Ports 3000, 3001 and 3002 must be available. Internet access is needed on the first build. No EC2 instance or security group is required.
 
+## Prerequisites and Dependencies
+
+- Infrastructure prerequisites — Git, Docker Desktop, Docker Compose, PowerShell and required ports.
+- Backend dependencies — Flask, PyMongo, Flask-PyMongo, Flask-CORS and python-dotenv.
+- Frontend dependencies — React, React DOM, React Router DOM, Axios, React Scripts, Node.js and Nginx.
+Also mention that Python, Node.js and MongoDB are provided through Docker images, so separate local installations are unnecessary.
+
 Run these commands for a **fresh clone**. Existing installations can keep their local environment files.
 
 ```powershell
